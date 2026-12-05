@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21152f">
+  <title>عيد ميلاد ملك عبد الله</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- مكتبات خارجية عبر CDN: GSAP للحركة و canvas-confetti للاحتفال و Tone.js للصوت -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="الصفحة الرئيسية"><span class="brand-mark">✦</span> MALAK <small>’S DAY</small></a>
+    <div class="top-actions">
+      <button class="icon-btn" id="soundToggle" aria-label="تشغيل أو كتم الصوت" title="الصوت">♫</button>
+      <button class="icon-btn" id="themeToggle" aria-label="تغيير الإضاءة" title="تغيير الإضاءة">☼</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE CELEBRATION <span class="eyebrow-line"></span></div>
+      <p class="intro">في يوم مميز… جهّزنا لحظة مليانة بهجة</p>
+      <h1>كل سنة وأنتِ <span class="gradient-text">طيبة يا ملك</span></h1>
+      <p class="hero-copy">نتمنى لكِ سنة جديدة مليانة نجاح وضحك وأيام جميلة، وتفضلي دايمًا منوّرة الدنيا.</p>
+      <div class="hero-meta"><span>✧ 04 . 12 . 2010</span><span class="meta-dot">•</span><span>يومك يستاهل احتفال</span></div>
+      <div class="hero-buttons">
+        <button class="primary-btn" id="startBtn">ابدئي الاحتفال <span>✦</span></button>
+        <a class="text-link" href="#surprises">اكتشفي المفاجآت <span>←</span></a>
+      </div>
+      <div class="hero-art" aria-label="كعكة عيد ميلاد مرسومة">
+        <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div><div class="spark spark-c">✦</div>
+        <div class="cake-shadow"></div>
+        <div class="cake">
+          <div class="candle c1"><i></i></div><div class="candle c2"><i></i></div><div class="candle c3"><i></i></div>
+          <div class="cake-top"><span class="berry">●</span><span class="berry">●</span><span class="berry">●</span></div>
+          <div class="cake-middle"><span class="drip d1"></span><span class="drip d2"></span><span class="drip d3"></span></div>
+          <div class="cake-bottom"><span class="cream-dot">✿</span><span class="cream-dot">✿</span><span class="cream-dot">✿</span></div>
+          <div class="plate"></div>
+        </div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="floating-note note-one">make a wish ✨</div><div class="floating-note note-two">✧ 16 ✧</div>
+      </div>
+      <div class="scroll-hint">انزلي لاكتشاف الاحتفال <span>↓</span></div>
+    </section>
+
+    <section class="section wish-section" id="wish">
+      <div class="section-kicker">01 / MAKE A WISH</div>
+      <div class="section-heading">
+        <h2>لحظة أمنية جميلة</h2>
+        <p>خدي نفسًا عميقًا، واضغطي على الشمعة عشان تبدأ الأمنية.</p>
+      </div>
+      <div class="wish-card glass-card">
+        <div class="wish-candle" id="wishCandle" role="button" tabindex="0" aria-label="إطفاء الشمعة"><span class="flame"></span><span class="wick"></span><span class="candle-body"></span></div>
+        <div class="wish-message" id="wishMessage">أمنية صغيرة… وبداية سنة أجمل</div>
+        <button class="outline-btn" id="wishBtn">أطفئي الشمعة ✨</button>
+      </div>
+    </section>
+
+    <section class="section surprises-section" id="surprises">
+      <div class="section-kicker">02 / LITTLE SURPRISES</div>
+      <div class="section-heading">
+        <h2>كل ضغطة وراها مفاجأة</h2>
+        <p>اختاري صندوقًا واكتشفي رسالة لطيفة.</p>
+      </div>
+      <div class="surprise-grid">
+        <button class="surprise-card" data-message="نتمنى لكِ نجاحًا يفرّح قلبك، وخطوات تقرّبك من كل أحلامك."><span class="box-icon">🎁</span><b>صندوق الأمنيات</b><small>اضغطي لفتح المفاجأة</small></button>
+        <button class="surprise-card" data-message="خلي ضحكتك حاضرة، وافتكري إن كل يوم جديد فرصة لحاجة حلوة."><span class="box-icon">💜</span><b>رسالة اليوم</b><small>اضغطي لفتح المفاجأة</small></button>
+        <button class="surprise-card" data-message="أجمل اللحظات هي اللي بنصنعها بالتفاؤل والناس الطيبة حوالينا."><span class="box-icon">🌟</span><b>نجمة الحظ</b><small>اضغطي لفتح المفاجأة</small></button>
+      </div>
+      <div class="reveal-message" id="revealMessage" aria-live="polite">اختاري مفاجأة من الصناديق اللي فوق 💫</div>
+    </section>
+
+    <section class="section game-section">
+      <div class="section-kicker">03 / A TINY GAME</div>
+      <div class="section-heading">
+        <h2>اجمعي النجوم</h2>
+        <p>اضغطي على النجوم قبل ما تختفي، وشوفي مجموعك!</p>
+      </div>
+      <div class="game-panel glass-card">
+        <div class="game-stats"><span>النتيجة <b id="score">0</b></span><span>الوقت <b id="timer">15</b></span></div>
+        <div class="game-arena" id="gameArena"><div class="game-placeholder">جاهزة للتحدي؟ ⭐</div></div>
+        <button class="primary-btn" id="gameStart">ابدئي اللعب <span>✦</span></button>
+        <p class="game-result" id="gameResult" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="closing-stars">✦　✧　✦</div>
+      <p class="section-kicker">A DAY TO REMEMBER</p>
+      <h2>سنة جديدة… وفرص أجمل</h2>
+      <p>عيد ميلاد سعيد يا ملك عبد الله 💜</p>
+      <button class="primary-btn" id="finalCelebrate">احتفال أخير! <span>🎉</span></button>
+    </section>
+  </main>
+
+  <footer><span>MADE WITH ✦ FOR MALAK</span><span>04 / 12 / 2010</span></footer>
+
+  <div class="modal" id="messageModal" aria-hidden="true">
+    <div class="modal-card glass-card"><button class="modal-close" id="modalClose" aria-label="إغلاق">×</button><div class="modal-spark">✦</div><p class="section-kicker">A LITTLE NOTE</p><h3>رسالة جميلة لكِ</h3><p id="modalText"></p><button class="primary-btn" id="modalOk">حلوة! <span>💜</span></button></div>
+  </div>
+</body>
+</html>
